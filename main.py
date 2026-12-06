@@ -58,13 +58,23 @@ def calculatehashesfiletree(file_path):
                 else:
                     filescan(file,modifiedfiles)
         else:
+            for file in list(modifiedfiles):
+                present_hash = modifiedfiles[file]
+                confirmation(file,present_hash,modifiedfiles)
+
             for file in modifiedfiles:
-                hash = modifiedfiles[file] 
-                confirmation(file,hash,modifiedfiles)
                 print(f"[MODIFIED FILE] ||{file.name}|| file path is: ||{file}||")
+
             main()
     else:
         filescan(file_path, modifiedfiles)
+        if file_path in modifiedfiles:
+            hash = modifiedfiles[file_path]
+            confirmation(file_path,hash,modifiedfiles)
+
+        if file_path in modifiedfiles:
+            print(f"[MODIFIED FILE] ||{file_path.name}|| file path is: ||{file_path}||")
+        main()
 
  
 def confirmation(file_path, present_hash, modifiedfiles):
@@ -78,7 +88,7 @@ def confirmation(file_path, present_hash, modifiedfiles):
             if choice2.lower() == "y":
                 print("Securing file directories")
                 save_hash(file_path, present_hash)
-                modifiedfiles.pop(file_path)
+                modifiedfiles.pop(file_path,None)
                 cycleboolean = False
             elif choice2.lower() == "n":
                 print("Existing....")
@@ -102,8 +112,7 @@ def filescan(file_path,modifiedfiles):
         print("[SECURE FILE]: ", file_path.name)
     else: 
         print("[MODIFIED FILE]", file_path.name)
-        modifiedfiles[file_path] = present_hash
-    
+        modifiedfiles[file_path] = present_hash    
             
 def calculate_hash(file):
     sha256 = hashlib.sha256()
